@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Panel Pentadbir Kaunter{% endblock %}
+{% block main %}
+<main class="wide">
+<header class="panel header"><div><h1>Panel Pentadbir Kaunter</h1><p>Pengurusan giliran pesakit</p></div>
+<nav class="actions">
+<a class="button secondary" href="{{ url_for('admin_home') }}">Home Admin</a>
+<form method="post" action="{{ url_for('queue', action='reset') }}" data-confirm="Reset semua tiket dan nombor giliran?">{{ token() }}<button class="danger">Reset sistem giliran</button></form>
+</nav>
+</header>
+{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+<section class="grid">
+{% for code, service in services.items() %}
+<article class="panel counter">
+<header><h2>{{ service[0] }}</h2><span class="tag">Kaunter {{ service[1] }}</span></header>
+<div class="now"><span>Sedang dipanggil</span><strong>{{ current[code] or '–––' }}</strong></div>
+<form method="post" action="{{ url_for('queue', action='call') }}">{{ token() }}<input type="hidden" name="category" value="{{ code }}"><button>Panggil giliran seterusnya ({{ code }})</button></form>
+<form method="post" action="{{ url_for('queue', action='done') }}">{{ token() }}<input type="hidden" name="category" value="{{ code }}"><button class="green">Tanda selesai rawatan</button></form>
+</article>
+{% endfor %}
+</section>
+<section class="panel patients"><h2>Senarai pesakit</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>No. tiket</th><th>Nama pesakit</th><th>No. telefon</th><th>Kategori</th><th>Status</th></tr></thead>
+<tbody>
+{% for ticket in tickets %}
+<tr><td><strong>{{ ticket_number(ticket) }}</strong></td><td>{{ ticket.name }}</td><td>{{ ticket.phone }}</td><td>{{ ticket.category }}</td><td><span class="status" data-status="{{ ticket.status }}">{{ statuses[ticket.status] }}</span></td></tr>
+{% else %}<tr><td colspan="5">Belum ada tiket.</td></tr>{% endfor %}
+</tbody>
+</table></div>
+</section>
+</main>
+{% endblock %}

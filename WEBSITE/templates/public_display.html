@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Papan Giliran Rawatan Klinik{% endblock %}
+{% block main %}
+<main class="wide tv" data-board="{{ url_for('public_board') }}">
+<header class="panel header"><h1>Papan Giliran Rawatan Klinik</h1><time id="clock"></time></header>
+<section class="grid">
+{% for code, service in services.items() %}
+<article class="panel tv-card tv-{{ code }}">
+<h2>{{ service[0] }} ({{ code }})</h2>
+<strong id="call-{{ code }}" aria-live="polite">{{ current[code] or '–––' }}</strong>
+<span class="tag">Kaunter {{ service[1] }}</span>
+</article>
+{% endfor %}
+</section>
+</main>
+{% endblock %}

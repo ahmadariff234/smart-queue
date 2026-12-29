@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log Masuk Admin{% endblock %}
+{% block main %}
+<main class="center">
+<section class="panel narrow">
+<header class="intro"><h1>Log masuk admin</h1><p>Klinik Mesra Madani</p></header>
+{% for message in get_flashed_messages() %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+<form class="fields" method="post">
+{{ token() }}
+<label>Nama pengguna<input name="username" autocomplete="username" required></label>
+<label>Kata laluan<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Log masuk</button>
+</form>
+<a class="back" href="{{ url_for('index') }}">Kembali ke pendaftaran</a>
+</section>
+</main>
+{% endblock %}

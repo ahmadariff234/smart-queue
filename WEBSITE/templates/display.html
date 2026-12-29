@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Tiket {{ ticket_number(ticket) }}{% endblock %}
+{% block main %}
+<main class="center">
+<section class="panel narrow" data-ticket="{{ url_for('ticket_status', token=ticket.token) }}">
+<header class="intro"><h1>{{ ticket.name }}</h1><p class="accent">{{ services[ticket.category][0] }} · Kaunter {{ services[ticket.category][1] }}</p></header>
+<div class="ticket">
+<div>Nombor tiket anda</div>
+<strong>{{ ticket_number(ticket) }}</strong>
+<span id="ticket-status" class="status" aria-live="polite">{{ statuses[ticket.status] }}</span>
+</div>
+<div class="metrics">
+<div><span>Kerusi dikesan</span><strong id="chairs">—</strong></div>
+<div><span>Anggaran masa</span><strong id="estimate">—</strong></div>
+</div>
+<button id="sound" type="button" class="secondary" aria-pressed="false">Hidupkan notifikasi giliran</button>
+<p class="note" id="ticket-note">Paparan dikemas kini secara automatik.</p>
+<a class="back" href="{{ url_for('index') }}">Kembali ke pendaftaran</a>
+</section>
+</main>
+{% endblock %}

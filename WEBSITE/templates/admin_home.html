@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home Admin{% endblock %}
+{% block main %}
+<main class="wide">
+<header class="panel header">
+<div><h1>Home Admin</h1><p>Klinik Mesra Madani</p></div>
+<nav class="actions">
+<a class="button" href="{{ url_for('admin') }}">Urus giliran</a>
+<a class="button secondary" href="{{ url_for('public_display') }}">Paparan TV</a>
+<form method="post" action="{{ url_for('logout') }}">{{ token() }}<button class="secondary">Log keluar</button></form>
+</nav>
+</header>
+<section class="panel camera-panel" data-camera="{{ url_for('camera_status') }}" data-feed="{{ url_for('feed') }}">
+<header class="header inner">
+<div><h2>Paparan langsung kamera</h2><p id="camera-message" aria-live="polite">{{ camera.message }}</p></div>
+<div class="actions">
+<strong>Kerusi dikesan <span id="camera-count">{{ camera.chairs if camera.chairs is not none else '—' }}</span></strong>
+</div>
+</header>
+<div class="feed"><img id="camera-feed" alt="Video langsung dengan kotak pengesanan kerusi" hidden><span id="camera-placeholder">Paparan kamera belum tersedia</span></div>
+</section>
+</main>
+{% endblock %}

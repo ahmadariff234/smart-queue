@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ambil Tiket Giliran{% endblock %}
+{% block main %}
+<main class="center">
+<section class="panel narrow">
+<header class="intro">
+<span class="tag">Klinik Mesra Madani</span>
+<h1>Ambil Tiket Giliran</h1>
+<p>Isi maklumat di bawah untuk mendapatkan nombor giliran.</p>
+</header>
+{% for message in get_flashed_messages() %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+<p id="registration-notice" class="notice" role="alert" hidden></p>
+<form method="post" action="{{ url_for('index') }}" class="fields" data-registration>
+{{ token() }}
+<label>Nama pesakit<input name="name" autocomplete="name" maxlength="100" placeholder="Masukkan nama penuh" required></label>
+<label>Nombor telefon<input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Contoh: 0123456789" required></label>
+<label>Pilih perkhidmatan<select name="category" required><option value="">Pilih kategori rawatan</option>
+{% for code, service in services.items() %}<option value="{{ code }}">Kategori {{ code }} – {{ service[0] }}</option>{% endfor %}
+</select></label>
+{% if telegram_enabled %}
+<p class="note">Sistem akan menghantar nama, nombor telefon, perkhidmatan, kaunter dan nombor tiket anda ke Telegram pentadbir.</p>
+{% endif %}
+<button type="submit">Daftar dan ambil tiket</button>
+</form>
+<nav class="links"><a href="{{ url_for('public_display') }}">Paparan TV</a><a href="{{ url_for('admin_home') }}">Home Admin</a></nav>
+</section>
+</main>
+{% endblock %}
